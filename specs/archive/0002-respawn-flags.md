@@ -1,6 +1,6 @@
 # 0002: Respawn flags
 
-- **Status:** draft
+- **Status:** implemented
 - **Created:** 2026-12-19
 - **Affects docs:** docs/world/levels.md (LVL-001, LVL-003, LVL-007 changed, new LVL-008…LVL-011);
   docs/player/death-and-respawn.md (DTH-004 changed); docs/feedback.md (new FX-010);
@@ -46,9 +46,9 @@ point** (where a fall puts the player back). Update **Respawn** to "at the respa
 None new; sizes are hardcoded in `BootScene.ts` and `GameScene.ts` like the goal flag.
 
 ## Open questions
-- [ ] 1. **Placement:** one flag right before each of the 4 pits. Alternative: fewer flags spread
+- [x] 1. **Placement:** one flag right before each of the 4 pits. Alternative: fewer flags spread
       along the level (more like checkpoints in other games).
-- [ ] 2. **Going back:** touching an earlier flag makes it active again. Alternative: only flags
+- [x] 2. **Going back:** touching an earlier flag makes it active again. Alternative: only flags
       further right than the active one count.
 
 ## Alternatives considered
@@ -57,6 +57,7 @@ None new; sizes are hardcoded in `BootScene.ts` and `GameScene.ts` like the goal
   next to a blob or on a moving edge.
 
 ## Decisions
+- 2026-12-19: Accepted as written, with every open question answered as proposed (player: "lets implement these changes").
 - 2026-12-19: Respawn point flags, so a pit puts you back near where you fell in (player).
 
 ## Implementation notes
@@ -67,8 +68,8 @@ None new; sizes are hardcoded in `BootScene.ts` and `GameScene.ts` like the goal
 
 ## Acceptance criteria
 Manual checks with Playwright through `window.game`:
-- [ ] LVL-008: Level 1 shows 4 grey flags at columns 16, 33, 59, 89.
-- [ ] LVL-009: touching a flag turns it green; touching a second makes only that one active.
-- [ ] LVL-010 / DTH-004: falling into the pit after a touched flag puts the player at that flag.
-- [ ] LVL-010: falling before touching any flag puts the player at the spawn point.
-- [ ] LVL-011: after R, falling puts the player at the spawn point.
+- [x] LVL-008: Level 1 shows 4 grey flags at columns 16, 33, 59, 89.
+- [x] LVL-009: touching a flag turns it green; touching a second makes only that one active.
+- [x] LVL-010 / DTH-004: falling into the pit after a touched flag puts the player at that flag.
+- [x] LVL-010: falling before touching any flag puts the player at the spawn point.
+- [x] LVL-011: after R, falling puts the player at the spawn point.

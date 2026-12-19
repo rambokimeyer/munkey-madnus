@@ -18,6 +18,8 @@ export class BootScene extends Phaser.Scene {
     this.makeBanana();
     this.makeEnemy();
     this.makeFlag();
+    this.makeRespawnFlag();
+    this.makeHearts();
     this.makeBackground();
     this.makeParticle();
     this.scene.start('Title');
@@ -85,6 +87,33 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xdddddd).fillRect(2, 0, 2, 32);
       g.fillStyle(0xff5252).fillTriangle(4, 2, 15, 7, 4, 12);
       g.fillStyle(0xffd54f).fillCircle(3, 1, 2);
+    });
+  }
+
+  /** Respawn flag (LVL-008): thin pole, grey pennant; green once active (LVL-009). */
+  private makeRespawnFlag() {
+    const flag = (key: string, color: number) =>
+      this.draw(key, 16, 32, (g) => {
+        g.fillStyle(0xbbbbbb).fillRect(3, 0, 1, 32);
+        g.fillStyle(color).fillTriangle(4, 2, 13, 6, 4, 10);
+      });
+    flag('respawn-flag', 0x9e9e9e);
+    flag('respawn-flag-on', 0x4caf50);
+  }
+
+  /** Hearts for the HUD (UI-007); the half heart doubles as the pickup (ITM-006). */
+  private makeHearts() {
+    const heart = (g: Phaser.GameObjects.Graphics, color: number) => {
+      g.fillStyle(color).fillCircle(2.5, 2.5, 2.5).fillCircle(6.5, 2.5, 2.5).fillTriangle(0, 3, 9, 3, 4.5, 8);
+    };
+    this.draw('heart-full', 9, 8, (g) => heart(g, 0xe53935));
+    this.draw('heart-empty', 9, 8, (g) => heart(g, 0x4a2a2a));
+    this.draw('heart-half', 9, 8, (g) => {
+      heart(g, 0x4a2a2a);
+      g.fillStyle(0xe53935).fillCircle(2.5, 2.5, 2.5).fillTriangle(0, 3, 4.5, 3, 4.5, 8).fillRect(2.5, 0.5, 2, 3);
+    });
+    this.draw('half-heart', 5, 8, (g) => {
+      g.fillStyle(0xe53935).fillCircle(2.5, 2.5, 2.5).fillTriangle(0, 3, 4.5, 3, 4.5, 8).fillRect(2.5, 0.5, 2.5, 3);
     });
   }
 

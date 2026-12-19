@@ -115,6 +115,12 @@ export class Player {
     this.squash(0.8, 1.2);
   }
 
+  /** HLT-003: pushed by a hurt. The player keeps control. */
+  knockback(vx: number, vy: number) {
+    this.body.setVelocity(vx, -vy);
+    this.isJumping = false;
+  }
+
   respawn(x: number, y: number) {
     this.sprite.setPosition(x, y);
     this.body.reset(x, y);

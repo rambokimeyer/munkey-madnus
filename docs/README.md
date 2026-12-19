@@ -15,12 +15,13 @@ These pages describe how munkey-madnus behaves **today**. They are the requireme
 | [game-overview.md](game-overview.md) | Pitch, pillars, core loop, win/lose | `GAME` |
 | [controls.md](controls.md) | Input map, system keys | `CTL` |
 | [player/movement.md](player/movement.md) | Running, jumping, coyote time, jump buffer | `MOV` |
+| [player/health.md](player/health.md) | Hearts, hurts, falls, healing | `HLT` |
 | [player/death-and-respawn.md](player/death-and-respawn.md) | Dying and coming back | `DTH` |
 | [combat.md](combat.md) | Stomping and contact damage | `CMB` |
 | [enemies/blob.md](enemies/blob.md) | The blob enemy | `ENM` |
 | [items.md](items.md) | Bananas | `ITM` |
 | [world/physics.md](world/physics.md) | Tiles, gravity, platforms, level edges | `PHY` |
-| [world/levels.md](world/levels.md) | Level map format, Level 1 | `LVL` |
+| [world/levels.md](world/levels.md) | Level map format, respawn flags, Level 1 | `LVL` |
 | [camera.md](camera.md) | Resolution, camera follow, parallax | `CAM` |
 | [ui.md](ui.md) | Title screen, HUD, win screen | `UI` |
 | [feedback.md](feedback.md) | Squash and stretch, particles, shake | `FX` |
@@ -88,6 +89,7 @@ Copy [_template.md](_template.md) for new pages.
 | `GAME` | game-overview.md |
 | `CTL` | controls.md |
 | `MOV` | player/movement.md |
+| `HLT` | player/health.md |
 | `DTH` | player/death-and-respawn.md |
 | `CMB` | combat.md |
 | `ENM` | enemies/blob.md (a new enemy page claims its own prefix) |

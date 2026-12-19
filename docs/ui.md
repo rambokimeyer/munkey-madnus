@@ -1,7 +1,7 @@
 # UI: title screen, HUD and win screen
 
 Rule prefix: `UI`
-Code: `src/scenes/TitleScene.ts`, `src/scenes/GameScene.ts` (`createHud`, `win`)
+Code: `src/scenes/TitleScene.ts`, `src/scenes/GameScene.ts` (`createHud`, `updateHud`, `win`)
 
 ## Rules
 
@@ -28,3 +28,8 @@ There's no pause menu, options, lives display, timer or score.
 ### UI-006: Text style
 All text is bold or plain monospace with a dark outline. Titles are banana-yellow (#ffe135)
 with a brown outline.
+
+### UI-007: Hearts display
+In the level's top-right corner, fixed on screen: 10 heart icons in a row, each full, half or
+empty, showing the player's hearts (HLT-001). Updated as soon as hearts change.
+

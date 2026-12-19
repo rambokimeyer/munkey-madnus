@@ -24,7 +24,7 @@ drop down through one.
 
 ### PHY-006: Level edges
 Nothing stops the player or blobs at the edges of the level: they can move past the left,
-right and top edges. Falling out of the bottom kills the player (DTH-002).
+right and top edges. Falling out of the bottom is a fall (HLT-005).
 Level 1 has a wall of ground tiles on its right edge (LVL-007). See Known issues for the left edge.
 
 ### PHY-007: Hazards
@@ -34,7 +34,7 @@ Pits are the only terrain hazard. There are no spikes, water or moving platforms
 - **Left edge isn't a wall (confirmed in the running game).** `GameScene.create` sets world
   bounds and a comment says the sides are solid, but no body has world-bounds collision turned
   on, so the bounds do nothing. Holding left from the start of Level 1 walks the monkey off the
-  left end of the ground, and it falls and dies. Intended: solid left and right edges? Needs a decision.
+  left end of the ground, and it falls (HLT-005). Intended: solid left and right edges? Needs a decision.
 
 ## Tuning constants
 | Constant | Value | Unit | Where |

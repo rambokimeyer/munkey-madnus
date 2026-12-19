@@ -34,9 +34,21 @@ for 80 ms at intensity 0.004.
 ### FX-006: Death
 The camera shakes for 150 ms at intensity 0.01 and flashes red for 250 ms.
 
+### FX-008: Hurt
+On a hurt or a fall the camera shakes for 100 ms at intensity 0.006 and flashes red for 120 ms.
+While invincible (HLT-004) the monkey blinks: hidden and shown in turns every
+`HEALTH.blinkInterval` (80 ms).
+
+### FX-009: Half heart
+Half hearts bob up and down 3 px, 600 ms each way. Picking one up bursts 8 red particles.
+
+### FX-010: Respawn flag activated
+The flag's pennant turns green and the flag stretches to 1.4× height and back over 200 ms.
+
 ### FX-007: Placeholder art
 All graphics are placeholder shapes generated in code at startup (`BootScene.ts`). There is
 no sound.
 
 ## Tuning constants
-All values on this page are hardcoded in `Player.ts` and `GameScene.ts`.
+All values on this page are hardcoded in `Player.ts` and `GameScene.ts`, except
+`HEALTH.blinkInterval` (80 ms, `config.ts`).

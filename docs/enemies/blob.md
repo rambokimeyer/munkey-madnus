@@ -27,10 +27,11 @@ below) isn't solid ground or a one-way platform. Blobs never walk off ledges.
 Blobs pass through each other.
 
 ### ENM-006: Interaction with the player
-See [../combat.md](../combat.md): a stomp defeats the blob, any other touch kills the player.
+See [../combat.md](../combat.md): a stomp defeats the blob and drops a half heart (ITM-006);
+any other touch hurts the player (HLT-002).
 
 ### ENM-007: Blobs persist
-Defeated blobs stay gone until the level restarts (R or from the title screen). Player deaths
+Defeated blobs stay gone until the level restarts (a death, R or from the title screen). Falls
 don't bring them back (DTH-005).
 
 ## Tuning constants

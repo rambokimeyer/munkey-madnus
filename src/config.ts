@@ -27,3 +27,22 @@ export const PLAYER = {
 };
 
 export const ENEMY_SPEED = 40;
+
+/** Hearts (spec 0001, docs/player/health.md). Hearts are counted in halves. */
+export const HEALTH = {
+  /** Hearts at the start of a level, and the most the player can have. */
+  maxHearts: 10,
+  /** Hearts lost to a blob touch that isn't a stomp. */
+  blobDamage: 2,
+  /** Hearts lost by falling into a pit. */
+  pitDamage: 2,
+  /** Hearts gained from a half heart pickup. */
+  dropHeal: 0.5,
+  /** After a hurt or a fall, blob touches that aren't stomps are ignored for this long (ms). */
+  invincibleTime: 1000,
+  /** Knockback speeds after a hurt (px/s). */
+  knockbackX: 140,
+  knockbackY: 200,
+  /** While invincible, the monkey toggles visible/hidden this often (ms). */
+  blinkInterval: 80,
+};

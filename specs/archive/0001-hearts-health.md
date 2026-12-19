@@ -1,6 +1,6 @@
 # 0001: Hearts health system
 
-- **Status:** draft
+- **Status:** implemented
 - **Created:** 2026-12-19
 - **Affects docs:** new docs/player/health.md (HLT-001…HLT-008); docs/player/death-and-respawn.md
   (DTH-001 removed, DTH-002 removed, DTH-003, DTH-004, DTH-005 changed); docs/combat.md (CMB-001,
@@ -120,15 +120,15 @@ costs hearts and respawns). Update **Respawn** ("after a fall") and **Frozen** (
 
 ## Open questions
 Guesses I made that need the player's call:
-- [ ] 1. **Restart means the whole level?** Proposed: at 0 hearts the level restarts from scratch,
+- [x] 1. **Restart means the whole level?** Proposed: at 0 hearts the level restarts from scratch,
       so bananas reset and blobs come back. Alternative: respawn at the start with 10 hearts and
       keep bananas and defeated blobs.
 - [x] 2. **Pits:** you come back near where you fell in, using respawn flags (player, 2026-12-19;
       flags are spec 0002). Still a guess: a fall costs 2 hearts. Alternative: falls cost nothing.
-- [ ] 3. **Half heart at full health:** proposed it stays on the ground for later. Alternative:
+- [x] 3. **Half heart at full health:** proposed it stays on the ground for later. Alternative:
       it's picked up and wasted.
-- [ ] 4. **Max hearts:** proposed 10 is also the cap. Alternative: half hearts can take you above 10.
-- [ ] 5. **Invincibility and knockback:** 1000 ms of blinking invincibility and a small push back
+- [x] 4. **Max hearts:** proposed 10 is also the cap. Alternative: half hearts can take you above 10.
+- [x] 5. **Invincibility and knockback:** 1000 ms of blinking invincibility and a small push back
       after a hit. Needed so one touch doesn't drain every heart; the values are guesses.
 
 ## Alternatives considered
@@ -139,10 +139,15 @@ Guesses I made that need the player's call:
 - **Whole hearts only** (10 hearts, drop 1): simpler display, but the player asked for half hearts.
 
 ## Decisions
+- 2026-12-19: Accepted as written, with every open question answered as proposed (player: "lets implement these changes").
 - 2026-12-19: Enemy redesign (angry chasing monkeys) is out of scope for this spec. (Player.)
 - 2026-12-19: Kill drop is half a heart, not 1.5. (Player corrected it.)
 - 2026-12-19: After a pit you come back where you fell in, not at the start, via respawn point
   flags (player). Flags are split into spec 0002 to keep this spec to one change.
+- 2026-12-19 (implementation): added `HEALTH.blinkInterval` (80 ms) to config instead of
+  hardcoding the blink. A fall respawns at once (no 600 ms pause like a death). Found while testing:
+  the stomp bounce usually carries the player through the new half heart, so it's picked up at
+  once below 10 hearts; logged as a known issue in items.md for the player to decide.
 
 ## Implementation notes
 - `src/config.ts`: add `HEALTH`.
@@ -157,14 +162,14 @@ Guesses I made that need the player's call:
 
 ## Acceptance criteria
 Manual checks with Playwright through `window.game` (no test runner yet):
-- [ ] HLT-001: a new level shows 10 full hearts; hearts never read above 10.
-- [ ] HLT-002: walking into a blob drops hearts from 10 to 8; the blob survives.
-- [ ] HLT-003: after the hurt, the player moves away from the blob and upward.
-- [ ] HLT-004: staying on a blob for 900 ms after a hurt costs no more hearts; a stomp in that time still defeats a blob.
-- [ ] HLT-005: falling in a pit drops hearts by 2 and respawns at the respawn point.
-- [ ] HLT-006 / DTH-003: at 2 hearts, a hurt kills; after 600 ms the level restarts with 10 hearts, 0 bananas and all 6 blobs.
-- [ ] HLT-007 / ITM-006 / ITM-007: stomping a blob leaves a half heart; picking it up at 8 hearts gives 8.5.
-- [ ] ITM-008: at 10 hearts the half heart stays after touching it.
-- [ ] DTH-005: after a fall, collected bananas and defeated blobs stay as they were.
-- [ ] UI-007: the HUD shows full, half and empty hearts correctly at 8.5 hearts.
-- [ ] FX-008: the monkey blinks during invincibility.
+- [x] HLT-001: a new level shows 10 full hearts; hearts never read above 10.
+- [x] HLT-002: walking into a blob drops hearts from 10 to 8; the blob survives.
+- [x] HLT-003: after the hurt, the player moves away from the blob and upward.
+- [x] HLT-004: staying on a blob for 900 ms after a hurt costs no more hearts; a stomp in that time still defeats a blob.
+- [x] HLT-005: falling in a pit drops hearts by 2 and respawns at the respawn point.
+- [x] HLT-006 / DTH-003: at 2 hearts, a hurt kills; after 600 ms the level restarts with 10 hearts, 0 bananas and all 6 blobs.
+- [x] HLT-007 / ITM-006 / ITM-007: stomping a blob leaves a half heart; picking it up at 8 hearts gives 8.5.
+- [x] ITM-008: at 10 hearts the half heart stays after touching it.
+- [x] DTH-005: after a fall, collected bananas and defeated blobs stay as they were.
+- [x] UI-007: the HUD shows full, half and empty hearts correctly at 8.5 hearts.
+- [x] FX-008: the monkey blinks during invincibility.
