@@ -13,6 +13,17 @@ These pages describe how munkey-madnus behaves **today**. They are the requireme
 |---|---|---|
 | [glossary.md](glossary.md) | Canonical terms | — |
 | [game-overview.md](game-overview.md) | Pitch, pillars, core loop, win/lose | `GAME` |
+| [controls.md](controls.md) | Input map, system keys | `CTL` |
+| [player/movement.md](player/movement.md) | Running, jumping, coyote time, jump buffer | `MOV` |
+| [player/death-and-respawn.md](player/death-and-respawn.md) | Dying and coming back | `DTH` |
+| [combat.md](combat.md) | Stomping and contact damage | `CMB` |
+| [enemies/blob.md](enemies/blob.md) | The blob enemy | `ENM` |
+| [items.md](items.md) | Bananas | `ITM` |
+| [world/physics.md](world/physics.md) | Tiles, gravity, platforms, level edges | `PHY` |
+| [world/levels.md](world/levels.md) | Level map format, Level 1 | `LVL` |
+| [camera.md](camera.md) | Resolution, camera follow, parallax | `CAM` |
+| [ui.md](ui.md) | Title screen, HUD, win screen | `UI` |
+| [feedback.md](feedback.md) | Squash and stretch, particles, shake | `FX` |
 
 Add a row here whenever you add a page. See the prefix registry below.
 
@@ -22,20 +33,22 @@ Add a row here whenever you add a page. See the prefix registry below.
 Each behavior a player could notice is a numbered rule:
 
 ```markdown
-### MOV-004: Variable jump height
-Releasing jump while rising multiplies upward velocity by `JUMP_CUT_MULTIPLIER` (0.5).
+### MOV-010: Variable jump height
+If jump is released while a jump is still rising, upward speed is multiplied by
+`PLAYER.jumpCutMultiplier` (0.45) once.
 ```
 
 - Format: `PREFIX-NNN`, numbered upward within the page, never reused.
 - When removing a rule, keep its heading struck through so the ID stays reserved:
-  `### ~~MOV-004: Variable jump height~~ (removed by spec 0007)`.
+  `### ~~MOV-010: Variable jump height~~ (removed by spec 0007)`.
 - When changing a rule, keep its ID if it's the same behavior; give it a new ID if the meaning changes.
 
 ### 2. Numbers, units and constants
 - Give exact values with units: ms, px, px/s, px/s², tiles, frames (at 60 fps).
-- Name the tuning constant and its current value: `` `COYOTE_TIME_MS` (100 ms) ``.
-  The tuning config holds the real value; the doc explains it.
-- Size is in tiles where possible (1 tile = TBD px; see glossary).
+- Name the tuning constant and its current value: `` `PLAYER.coyoteTime` (90 ms) ``.
+  `src/config.ts` holds the real value; the doc explains it. If a value is still hardcoded
+  elsewhere, say where ("hardcoded, `GameScene.ts`").
+- Give sizes in px and, where it helps, tiles (1 tile = 16 px).
 
 ### 3. Behavior over adjectives
 "Jumps feel floaty" is not a rule. Say the apex height, the time to apex and the gravity.
@@ -52,7 +65,16 @@ Players, enemies, doors, moving platforms:
 |---|---|---|---|
 | Idle | grounded, no input | Run, Jump, Fall | |
 
-### 6. Use glossary terms
+### 6. Known issues aren't rules
+If the code does something that looks unintended, list it under **Known issues** on the page,
+not as a rule. Each one needs a decision: fix the code (no spec needed if it restores the
+intended behavior), or turn it into a rule.
+
+### 7. Derived numbers are labeled
+Values that follow from constants (jump height, jump distance) can be listed under
+**Derived numbers** for level design. They aren't rules; the constants are.
+
+### 8. Use glossary terms
 Use the terms in [glossary.md](glossary.md) exactly. Add a new term there before using it.
 
 ## Page template
@@ -64,7 +86,16 @@ Copy [_template.md](_template.md) for new pages.
 | Prefix | Page |
 |---|---|
 | `GAME` | game-overview.md |
+| `CTL` | controls.md |
+| `MOV` | player/movement.md |
+| `DTH` | player/death-and-respawn.md |
+| `CMB` | combat.md |
+| `ENM` | enemies/blob.md (a new enemy page claims its own prefix) |
+| `ITM` | items.md |
+| `PHY` | world/physics.md |
+| `LVL` | world/levels.md |
+| `CAM` | camera.md |
+| `UI` | ui.md |
+| `FX` | feedback.md |
 
-Expected future prefixes (claim one when the page is created): `MOV` movement, `CMB` combat,
-`HP` health and damage, `PHY` physics, `LVL` levels, `HAZ` hazards, `ENM` enemies,
-`ITM` items and power-ups, `CAM` camera, `UI` HUD and menus, `AUD` audio, `CTL` controls.
+Unclaimed ideas: `HAZ` hazards, `AUD` audio.

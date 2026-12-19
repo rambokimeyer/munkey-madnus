@@ -2,8 +2,16 @@
 
 A 2D platformer built with Phaser.
 
-> Stack, run, build and test commands: TODO — fill in once the app is scaffolded
-> (expected: Phaser + TypeScript + Vite, Vitest for unit tests, Playwright for smoke tests).
+Stack: Phaser 4 (Arcade physics), TypeScript, Vite. Deployed to GitHub Pages on push to `main`.
+
+```bash
+npm install
+npm run dev      # dev server at http://localhost:5173; `game` is on window in dev
+npm run build    # type-check + production build into dist/
+```
+
+There are no automated tests yet. To check behavior, drive the dev server with Playwright
+(Chromium is preinstalled) and read state through `window.game`.
 
 ## How this repo works: docs are the source of truth
 
@@ -22,9 +30,9 @@ A 2D platformer built with Phaser.
 3. **Docs change in the same commit as the code.** When a spec is implemented, update `docs/`,
    set the spec to `implemented` and move it to `specs/archive/` (use the `spec-implement` skill).
 4. **Cite rule IDs.** Tests, commits and comments that enforce a rule name it, e.g.
-   `it('MOV-004: early release cuts jump height', ...)`.
-5. **No magic numbers.** Gameplay constants live in one tuning config (`src/config/tuning.ts`,
-   once it exists). Docs reference the constant name and its current value.
+   `it('MOV-010: early release cuts jump height', ...)`.
+5. **No magic numbers.** Gameplay constants live in `src/config.ts`. Some are still
+   hardcoded elsewhere; the docs' tuning tables say where. Docs reference the constant name and its current value.
 6. **Don't re-decide settled questions.** Check the "Decisions" sections of archived specs
    before proposing to reverse something.
 

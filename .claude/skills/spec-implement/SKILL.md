@@ -22,7 +22,7 @@ and anything in the spec that turned out to be ambiguous or that conflicts with 
 If the plan reveals the spec is wrong, stop and propose a spec edit instead of improvising.
 
 ## 3. Build it
-- Gameplay constants go in the tuning config, never inline.
+- Gameplay constants go in `src/config.ts`, never inline.
 - Prefer pure, Phaser-free logic (state machines, movement math, damage rules) so it can
   be unit-tested without a renderer. Keep Phaser scenes thin.
 - Use glossary terms in code names.
