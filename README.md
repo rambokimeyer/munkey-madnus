@@ -21,6 +21,12 @@ npm run build
 
 The finished game is in the `dist/` folder: plain static files, no server needed.
 
+## Publishing to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds the game and publishes it to GitHub Pages on every push to `main` (or by hand from the **Actions** tab → **Deploy to GitHub Pages** → **Run workflow**).
+
+One-time setup: in the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. The game then appears at `https://<your-username>.github.io/munkey-madnus/`.
+
 ## Controls
 
 | Action | Keyboard | Gamepad |
