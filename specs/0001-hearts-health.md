@@ -21,8 +21,9 @@ out after too many mistakes.
 - The monkey has **hearts**, counted in halves. It starts each level with `HEALTH.maxHearts`
   (10) hearts, which is also the most it can have.
 - A blob touch that isn't a stomp is a **hurt**: it removes `HEALTH.blobDamage` (2) hearts.
-- **Falling into a pit** removes `HEALTH.pitDamage` (2) hearts and puts the monkey back at the
-  spawn point (starting value, see open question 2).
+- **Falling into a pit** removes `HEALTH.pitDamage` (2) hearts (starting value, see open
+  question 2) and the monkey comes back at its respawn point. Today that's the spawn point;
+  spec 0002 adds respawn flags so the monkey comes back next to the pit it fell into.
 - When hearts reach 0, the monkey **dies**: the existing death sequence plays (frozen, hidden,
   shake, red flash, 600 ms), then the **level restarts from scratch**, as if R was pressed:
   10 hearts, bananas back to 0 and all back in place, all blobs back, no half hearts lying around.
@@ -67,7 +68,7 @@ New page `docs/player/health.md`, prefix `HLT`:
 | HLT-002 | add | **Hurt by a blob.** A blob touch that isn't a stomp (CMB-001) removes `HEALTH.blobDamage` (2) hearts, unless the player is invincible (HLT-004). |
 | HLT-003 | add | **Knockback.** After a hurt that leaves at least half a heart, the player's speed is set to `HEALTH.knockbackX` (140 px/s) away from the blob's center and `HEALTH.knockbackY` (200 px/s) upward. If the centers are level, away means opposite the way the player faces. The player keeps control. |
 | HLT-004 | add | **Invincibility.** For `HEALTH.invincibleTime` (1000 ms) after a hurt or a fall, blob touches that aren't stomps are ignored. Stomps still count. |
-| HLT-005 | add | **Falling into a pit.** When the top of the player's hitbox goes below the bottom of the level, `HEALTH.pitDamage` (2) hearts are removed. If any are left, the player respawns (DTH-004) and is invincible (HLT-004). |
+| HLT-005 | add | **Falling into a pit.** When the top of the player's hitbox goes below the bottom of the level, `HEALTH.pitDamage` (2) hearts are removed. If any are left, the player respawns at the respawn point (DTH-004) and is invincible (HLT-004). |
 | HLT-006 | add | **Out of hearts.** When hearts reach 0 from a hurt or a fall, the player dies (DTH-003). |
 | HLT-007 | add | **Healing.** Picking up a half heart (ITM-007) adds 0.5 hearts. |
 | HLT-008 | add | **Hearts reset only on restart.** Hearts go back to 10 only when the level starts or restarts (death, R, or from the title screen). |
@@ -81,7 +82,7 @@ Other pages:
 | DTH-001 | remove | ~~One hit~~ (removed by spec 0001; see HLT-002, HLT-006) |
 | DTH-002 | remove | ~~Falling out of the level~~ (removed by spec 0001; see HLT-005) |
 | DTH-003 | change | Death sequence: frozen, hidden, shake and red flash (FX-006). After 600 ms the level restarts from scratch (GAME-001). |
-| DTH-004 | change | Respawn (after a fall, HLT-005): the player reappears at the spawn point, standing still, facing right, with no coyote time or buffered jump. Hearts are kept. |
+| DTH-004 | change | Respawn (after a fall, HLT-005): the player reappears at the respawn point (the spawn point until spec 0002), standing still, facing right, with no coyote time or buffered jump. Hearts are kept. |
 | DTH-005 | change | **The world doesn't reset on a fall.** After a fall respawn, bananas, blobs and half hearts stay as they were. A death resets everything (DTH-003). |
 | DTH-006 | keep | (unchanged; also covers falls: no fall while dead or after winning) |
 | CMB-001 | change | Last line: "Any other touch hurts the player (HLT-002)." |
@@ -122,8 +123,8 @@ Guesses I made that need the player's call:
 - [ ] 1. **Restart means the whole level?** Proposed: at 0 hearts the level restarts from scratch,
       so bananas reset and blobs come back. Alternative: respawn at the start with 10 hearts and
       keep bananas and defeated blobs.
-- [ ] 2. **Pits:** proposed they cost 2 hearts and put you back at the start. Alternative: a pit
-      empties all hearts and restarts the level.
+- [x] 2. **Pits:** you come back near where you fell in, using respawn flags (player, 2026-12-19;
+      flags are spec 0002). Still a guess: a fall costs 2 hearts. Alternative: falls cost nothing.
 - [ ] 3. **Half heart at full health:** proposed it stays on the ground for later. Alternative:
       it's picked up and wasted.
 - [ ] 4. **Max hearts:** proposed 10 is also the cap. Alternative: half hearts can take you above 10.
@@ -140,6 +141,8 @@ Guesses I made that need the player's call:
 ## Decisions
 - 2026-12-19: Enemy redesign (angry chasing monkeys) is out of scope for this spec. (Player.)
 - 2026-12-19: Kill drop is half a heart, not 1.5. (Player corrected it.)
+- 2026-12-19: After a pit you come back where you fell in, not at the start, via respawn point
+  flags (player). Flags are split into spec 0002 to keep this spec to one change.
 
 ## Implementation notes
 - `src/config.ts`: add `HEALTH`.
@@ -158,7 +161,7 @@ Manual checks with Playwright through `window.game` (no test runner yet):
 - [ ] HLT-002: walking into a blob drops hearts from 10 to 8; the blob survives.
 - [ ] HLT-003: after the hurt, the player moves away from the blob and upward.
 - [ ] HLT-004: staying on a blob for 900 ms after a hurt costs no more hearts; a stomp in that time still defeats a blob.
-- [ ] HLT-005: falling in a pit drops hearts by 2 and respawns at the spawn point.
+- [ ] HLT-005: falling in a pit drops hearts by 2 and respawns at the respawn point.
 - [ ] HLT-006 / DTH-003: at 2 hearts, a hurt kills; after 600 ms the level restarts with 10 hearts, 0 bananas and all 6 blobs.
 - [ ] HLT-007 / ITM-006 / ITM-007: stomping a blob leaves a half heart; picking it up at 8 hearts gives 8.5.
 - [ ] ITM-008: at 10 hearts the half heart stays after touching it.
